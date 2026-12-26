@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Album Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Album Manager</h1>
+    <p id="connection" role="status">Connecting…</p>
+    <section aria-labelledby="editor-title">
+      <h2 id="editor-title">Add album</h2>
+      <form id="album-form">
+        <fieldset id="editor-fields">
+          <legend class="visually-hidden">Album details</legend>
+          <label for="title">Title</label>
+          <input id="title" name="title" required maxlength="200">
+          <label for="artist">Artist</label>
+          <input id="artist" name="artist" required maxlength="200">
+          <div class="actions">
+            <button id="save" type="submit">Add album</button>
+            <button id="cancel" type="button" hidden>Cancel edit</button>
+          </div>
+        </fieldset>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Albums</h2>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="notice" role="status"></p>
+      <p id="loading" role="status">Loading albums…</p>
+      <p id="empty" hidden>No albums. Use the form above to add one.</p>
+      <ul id="albums" aria-label="Album list"></ul>
+    </section>
+  </main>
+</body>
+</html>
